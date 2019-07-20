@@ -74,13 +74,22 @@ This library provides a simple method to solve above problem
 ```typescript
 import { narrowArrayElemProp} from 'ts-typing-util';
 
+const subjects: { a2: number|string }[];
+
+// standalone array
+if(subjects(arr , 'a2', isNumber)){
+    //success
+    const narrow:number = subjects[0].a2;
+}
+
+// in property
 type Subject = {
     a1: {
         b2: number | string,   
     }[],
 }
 
-let subject: Subject; // class instance that we got somwhere
+let subject: Subject;
 
 if (narrowArrayElemProp(subject.a1, 'b2', isNumber)) {
     // success!
